@@ -18,7 +18,7 @@ yake==0.4.8
 redis==5.0.6
 pact-python==2.2.0
 numpy==1.26.4
-protobuf==3.20.2
+protobuf==5.29.6
 openai==1.35.6
 anthropic==0.31.1
 pycld3==0.22
