@@ -20,7 +20,7 @@ jobs:
     - name: Configure AWS Credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
-        role-to-assume: ${{ vars.AWS_OIDC_ROLE_TO_ASSUME }}
+        role-to-assume: arn:aws:iam::848416313321:role/presto-deploy-role
         aws-region: eu-west-1
 
     - name: Login to Amazon ECR
@@ -75,7 +75,7 @@ jobs:
 
     - name: Send GitHub Action trigger data to Slack workflow on success
       id: slack-api-notify-success
-      if: ${{ success() }}
+      if: ${{ success() && github.actor != 'dependabot[bot]' }}
       uses: slackapi/slack-github-action@v1.23.0
       with:
          payload: |
@@ -108,7 +108,7 @@ jobs:
 
     - name: Send GitHub Action trigger data to Slack workflow on failure
       id: slack-api-notify-failure
-      if: ${{ failure() }}
+      if: ${{ failure() && github.actor != 'dependabot[bot]' }}
       uses: slackapi/slack-github-action@v1.23.0
       with:
          payload: |

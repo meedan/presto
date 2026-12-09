@@ -19,7 +19,7 @@ jobs:
     - name: Configure AWS Credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
-        role-to-assume: ${{ vars.AWS_OIDC_ROLE_TO_ASSUME }}
+        role-to-assume: arn:aws:iam::848416313321:role/presto-deploy-role
         aws-region: eu-west-1
 
     - name: Login to Amazon ECR
